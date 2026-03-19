@@ -75,6 +75,14 @@ public class RecipeService {
         return mapToResponse(saved);
     }
 
+    @Transactional
+    public RecipeResponse getRecipeById(Long recipeId) {
+        Recipe recipe = recipeRepository.findById(recipeId)
+                .orElseThrow(() -> new RecipeNotFoundException(recipeId));
+
+        return mapToResponse(recipe);
+    }
+
     private void validateSteps(List<StepRequest> steps) {
         if (steps == null || steps.isEmpty()) {
             throw new RecipeValidationException("steps must contain at least one element");
